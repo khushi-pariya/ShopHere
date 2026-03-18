@@ -1,0 +1,26 @@
+const prefix = 'shophere_'
+
+export const storageKeys = {
+  user: `${prefix}user`,
+  session: `${prefix}session`,
+  cart: `${prefix}cart`,
+} as const
+
+export function readJson<T>(key: string): T | null {
+  try {
+    const raw = localStorage.getItem(key)
+    if (!raw) return null
+    return JSON.parse(raw) as T
+  } catch {
+    return null
+  }
+}
+
+export function writeJson(key: string, value: unknown) {
+  localStorage.setItem(key, JSON.stringify(value))
+}
+
+export function removeKey(key: string) {
+  localStorage.removeItem(key)
+}
+
